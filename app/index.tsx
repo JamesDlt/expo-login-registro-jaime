@@ -1,15 +1,19 @@
-import { Text, View, StyleSheet, 
-		TextInput, Pressable,
-		Button, Platform
-} from "react-native";
-import { useFonts } from "expo-font";
-import IconRocket from './iconrocket';
-import IconRobot from './robot';
 import { Endpoints } from "@/constants/Endpoints";
-import { useContext, useState } from 'react'
-import { MyContext } from "./Context";
 import * as Crypto from 'expo-crypto';
-import { Link, router } from "expo-router";
+import { useFonts } from "expo-font";
+import { router } from "expo-router";
+import { useContext, useState } from 'react';
+import {
+	Image,
+	Pressable,
+	StyleSheet,
+	Text,
+	TextInput,
+	View,
+} from "react-native";
+import { MyContext } from "./Context";
+import IconRobot from './robot';
+const dragonImg = require("../assets/images/dragon.png")
 
 /*
 	Aplicación para demostrar la implementación de una pantalla de login usando fetch y una API que espera FormData.
@@ -70,91 +74,126 @@ export default function Index() {
 	}
 
   return (
-    <View style={styles.container}>
-		{/* IconRocket es un componente definido en app/iconrocket.tsx, el cual es un SVGElement, osea una imagen vectorial*/}
-		<IconRocket width="150" height="150"></IconRocket>
-		<Text style={styles.title}>Appify</Text>
-		<Text style={styles.subtitle}>¡Te damos la bienvenida!</Text>		
-		<View style={styles.inputfieldlabel}>
-			<Text >Usuario</Text>
-			<TextInput style={styles.input} onChangeText={setUserValue}></TextInput>
-		</View>
-		<View style={styles.inputfieldlabel}>
-			<Text >Contraseña</Text>
-			<TextInput style={styles.input} onChangeText={setPassValue} secureTextEntry></TextInput>
-		</View>
-		{/* Dentro del JSX/TSX podemos poner codigo condicional para mostrar componentes según sea necesario */}
-		{failedLogin? (<Text style={styles.error}>Error al hacer login</Text>):undefined}
-		{/* Los iconos de los botones están definidos en app/iconrobot.tsx */}
-		<Pressable style={styles.botonconlogo} onPress={onButtonLogin} >
-			<IconRobot width='32' height='32'></IconRobot>
-			<Text>Log in!</Text>
-		</Pressable>
-		<Text style={{fontWeight:'bold'}} >¿No tienes una cuenta?</Text>
-		<Pressable style={styles.botonconlogo} onPress={onButtonRegister} >
-			<IconRobot width='32' height='32'></IconRobot>
-			<Text>Regístrate</Text>
-		</Pressable>
+	<View style={styles.container}>
+		<View style={styles.loginCard}>
+			<Image source={dragonImg} style={styles.logo} resizeMode="contain" />
+			<Text style={styles.title}>Blue Valhalla</Text>
+			<Text style={styles.subtitle}>¡Bienvenid@!</Text>
+			<View style={styles.inputfieldlabel}>
+				<Text style={{ color: "#E0A75E", fontWeight: "bold" }}>Usuario</Text>
+				<TextInput style={styles.input} onChangeText={setUserValue}></TextInput>
+			</View>
+			<View style={styles.inputfieldlabel}>
+				<Text style={{ color: "#E0A75E", fontWeight: "bold" }}>Contraseña</Text>
+				<TextInput style={styles.input} onChangeText={setPassValue} secureTextEntry></TextInput>
+			</View>
 
-    </View>
-	
+			{failedLogin ? (<Text style={styles.error}>Usuario o contraseña incorrectos</Text>) : null}
+
+			<Pressable style={styles.botonconlogo} onPress={onButtonLogin}>
+				<IconRobot width="24" height="24" />
+				<Text style={styles.botonTexto}>Iniciar Sesión</Text>
+			</Pressable>
+
+			<Text style={{ color: "#fff", fontWeight: "bold", marginTop: 8 }}>
+				¿No tienes una cuenta?
+			</Text>
+
+			<Pressable style={styles.botonconlogo} onPress={onButtonRegister}>
+				<IconRobot width="24" height="24" />
+				<Text style={styles.botonTexto}>Regístrate</Text>
+			</Pressable>
+		</View>
+	</View>
   );
 }
-/*
-		<Link href="./pruebafoto" asChild>
-			<Button title="Prueba de imagen"></Button>
-		</Link>
-*/
 
-const styles=StyleSheet.create(
-	{
-		container:{
-			flex: 1,
-			justifyContent: "center",
-			alignItems: "center",
-		},
-		title:{
-			fontFamily:'poppins',
-			fontSize:44
-		},
-		subtitle:{
-			fontFamily:'poppins',
-			fontSize:18,
-			marginVertical: 10,
-		},
-		inputfieldlabel:
-		{
-			flexDirection:'row',
-			alignItems: 'center',
-			justifyContent: 'flex-end',
-			width:'60%'
-		},
-		input: {
-			height: 40,
-			width:150,
-			margin: 12,
-			borderWidth: 1,
-			padding: 10,
-		  },
-		botonconlogo:
-		{
-			backgroundColor:'#F9D689',
-			flexDirection:'row',
-			alignItems: 'center',
-			padding:5,
-			borderRadius:5,
-			borderColor:'#000',
-			borderWidth:2,
-			width:150,
-			marginVertical:10,
-			justifyContent:'flex-start',
-			gap:10
-		},
-		error:{
-			padding:5,
-			color:"#F22"
-		}
-		//#973131 #E0A75E #F9D689 #F5E7B2
-		
-	}
-)
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#0A0F24",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingTop: 60,
+  },
+  
+  logo: {
+	width: 150,
+	height: 150,
+	marginBottom: 12,
+  },
+
+  title: {
+    fontFamily: "poppins",
+    fontSize: 36,
+    color: "#E0A75E",
+    fontWeight: "bold",
+    marginBottom: 5,
+  },
+
+  subtitle: {
+    fontFamily: "poppins",
+    fontSize: 18,
+    color: "#aaa",
+    marginBottom: 20,
+  },
+
+  loginCard: {
+    backgroundColor: "#0A0F24",
+    width: 330,
+    borderRadius: 12,
+    padding: 20,
+    alignItems: "center",
+    // shadowColor: "#000",
+    // shadowOpacity: 0.3,
+    // shadowOffset: { width: 0, height: 4 },
+    // shadowRadius: 6,
+  },
+
+  inputfieldlabel: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+    marginVertical: 8,
+  },
+
+  input: {
+    height: 40,
+    width: 160,
+    marginLeft: 10,
+    borderWidth: 1,
+    borderColor: "#E0A75E",
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    color: "#fff",
+    backgroundColor: "#1a335c",
+  },
+
+  botonconlogo: {
+    backgroundColor: "#F9D689",
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 8,
+    borderRadius: 8,
+    borderColor: "#000",
+    borderWidth: 2,
+    width: 180,
+    marginVertical: 10,
+    justifyContent: "center",
+    gap: 10,
+  },
+
+  botonTexto: {
+    fontFamily: "poppins",
+    color: "#000",
+    fontWeight: "600",
+  },
+
+  error: {
+    padding: 5,
+    color: "#FF6B6B",
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+});
